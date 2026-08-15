@@ -1,0 +1,101 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+/**
+ * Editorial reader styling.
+ *
+ * Core rules borrowed from the reference and applied consistently:
+ *   - Separation comes from hairline rules (0.8px) and whitespace, never from
+ *     shadows or rounded cards.
+ *   - Border radius is 0 everywhere.
+ *   - Serif for reading and display, sans for UI chrome and meta, mono for bits.
+ */
+
+@layer base {
+  html {
+    -webkit-font-smoothing: antialiased;
+    text-rendering: optimizeLegibility;
+  }
+
+  body {
+    background-color: theme("colors.paper");
+    color: theme("colors.ink");
+  }
+
+  /* The reference uses tabular figures throughout its metadata; numeric
+     comparison tables depend on it. */
+  table,
+  .tabular {
+    font-variant-numeric: tabular-nums;
+  }
+
+  ::selection {
+    background: theme("colors.accent");
+    color: theme("colors.paper");
+  }
+
+  /* Visible, on-brand focus ring for keyboard users. */
+  :focus-visible {
+    outline: 2px solid theme("colors.accent");
+    outline-offset: 2px;
+  }
+}
+
+@layer components {
+  /* ---- Editorial primitives ---- */
+
+  /* Small uppercase meta line: "SECTION 1 · CONVERTER" */
+  .eyebrow {
+    @apply font-sans text-[10px] uppercase tracking-eyebrow text-muted;
+  }
+
+  /* A surface. Deliberately NOT a card: hairline rule + paper tint only. */
+  .sheet {
+    @apply border-hair border-rule bg-leaf;
+  }
+
+  /* Hairline divider used between list rows. */
+  .rule-top {
+    @apply border-t-hair border-rule-light;
+  }
+
+  /* Monospace block for binary arithmetic. Inverted, like a plate in print. */
+  .plate {
+    @apply overflow-x-auto bg-ink px-4 py-3 font-mono text-[13px] leading-relaxed text-paper;
+  }
+
+  /* Body copy column. */
+  .prose-column {
+    @apply font-display text-[17px] leading-[1.65] text-ink-2;
+  }
+}
+
+@layer utilities {
+  /* Bit strings wrap between groups but never mid-group. */
+  .bitstring {
+    word-break: break-all;
+    line-height: 1.9;
+  }
+}
+
+/* Hide number-input spinners. */
+input[type="number"]::-webkit-outer-spin-button,
+input[type="number"]::-webkit-inner-spin-button {
+  -webkit-appearance: none;
+  margin: 0;
+}
+input[type="number"] {
+  -moz-appearance: textfield;
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *,
+  *::before,
+  *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
